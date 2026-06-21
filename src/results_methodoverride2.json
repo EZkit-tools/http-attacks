@@ -1,0 +1,20 @@
+{
+  "module": "methodoverride",
+  "target": "http://127.0.0.1:5004/admin/dashboard",
+  "findings": [
+    {
+      "type": "info_disclosure",
+      "method": "OPTIONS",
+      "severity": "LOW",
+      "evidence": "Allow: GET, POST, PUT, DELETE, PATCH, OPTIONS, TRACE",
+      "description": "OPTIONS reveals allowed methods"
+    },
+    {
+      "type": "trace_enabled",
+      "method": "TRACE",
+      "severity": "MEDIUM",
+      "evidence": "TRACE returned HTTP 200, body: TRACE /admin/dashboard HTTP/1.1\r\nHost: 127.0.0.1:5004\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36\r\nAccept-Encoding: gzi",
+      "description": "TRACE method enabled - potential XST (Cross-Site Tracing)"
+    }
+  ]
+}

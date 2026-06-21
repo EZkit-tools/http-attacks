@@ -1,0 +1,137 @@
+{
+  "module": "verb",
+  "target": "http://127.0.0.1:5004/resource",
+  "findings": [
+    {
+      "type": "dangerous_method",
+      "method": "PUT",
+      "severity": "HIGH",
+      "evidence": "PUT returned HTTP 200",
+      "description": "Dangerous method PUT is allowed"
+    },
+    {
+      "type": "dangerous_method",
+      "method": "DELETE",
+      "severity": "HIGH",
+      "evidence": "DELETE returned HTTP 200",
+      "description": "Dangerous method DELETE is allowed"
+    },
+    {
+      "type": "dangerous_method",
+      "method": "TRACE",
+      "severity": "MEDIUM",
+      "evidence": "TRACE returned HTTP 200",
+      "description": "TRACE enabled - Cross-Site Tracing (XST) risk"
+    }
+  ],
+  "methods": [
+    {
+      "method": "GET",
+      "status": 200,
+      "length": 56,
+      "allow": ""
+    },
+    {
+      "method": "POST",
+      "status": 201,
+      "length": 37,
+      "allow": ""
+    },
+    {
+      "method": "PUT",
+      "status": 200,
+      "length": 36,
+      "allow": ""
+    },
+    {
+      "method": "DELETE",
+      "status": 200,
+      "length": 39,
+      "allow": ""
+    },
+    {
+      "method": "PATCH",
+      "status": 200,
+      "length": 38,
+      "allow": ""
+    },
+    {
+      "method": "HEAD",
+      "status": 200,
+      "length": 0,
+      "allow": ""
+    },
+    {
+      "method": "OPTIONS",
+      "status": 200,
+      "length": 0,
+      "allow": "GET, POST, PUT, DELETE, PATCH, OPTIONS, TRACE"
+    },
+    {
+      "method": "TRACE",
+      "status": 200,
+      "length": 321,
+      "allow": ""
+    },
+    {
+      "method": "CONNECT",
+      "status": 404,
+      "length": 322,
+      "allow": ""
+    },
+    {
+      "method": "PROPFIND",
+      "status": 405,
+      "length": 70,
+      "allow": ""
+    },
+    {
+      "method": "MKCOL",
+      "status": 405,
+      "length": 67,
+      "allow": ""
+    },
+    {
+      "method": "COPY",
+      "status": 405,
+      "length": 66,
+      "allow": ""
+    },
+    {
+      "method": "MOVE",
+      "status": 405,
+      "length": 66,
+      "allow": ""
+    },
+    {
+      "method": "LOCK",
+      "status": 405,
+      "length": 66,
+      "allow": ""
+    },
+    {
+      "method": "UNLOCK",
+      "status": 405,
+      "length": 68,
+      "allow": ""
+    },
+    {
+      "method": "PURGE",
+      "status": 405,
+      "length": 67,
+      "allow": ""
+    },
+    {
+      "method": "LINK",
+      "status": 405,
+      "length": 66,
+      "allow": ""
+    },
+    {
+      "method": "UNLINK",
+      "status": 405,
+      "length": 68,
+      "allow": ""
+    }
+  ]
+}

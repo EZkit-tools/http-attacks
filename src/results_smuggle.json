@@ -1,0 +1,5 @@
+{
+  "module": "smuggle",
+  "target": "http://127.0.0.1:5004/",
+  "findings": []
+}

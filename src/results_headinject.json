@@ -1,0 +1,72 @@
+{
+  "module": "headinject",
+  "target": "http://127.0.0.1:5004/redirect?url=test",
+  "findings": [
+    {
+      "type": "crlf_injection",
+      "param": "url",
+      "payload": "%0d%0aX-Injected: true",
+      "severity": "HIGH",
+      "evidence": "Injected header/content detected via URL-encoded CRLF",
+      "description": "CRLF injection in param 'url': URL-encoded CRLF"
+    },
+    {
+      "type": "crlf_injection",
+      "param": "url",
+      "payload": "%0d%0a%0d%0a<html>CRLF_SPLIT</html>",
+      "severity": "CRITICAL",
+      "evidence": "Injected header/content detected via Response splitting",
+      "description": "CRLF injection in param 'url': Response splitting"
+    },
+    {
+      "type": "crlf_injection",
+      "param": "url",
+      "payload": "%0aX-Injected: true",
+      "severity": "HIGH",
+      "evidence": "Injected header/content detected via LF-only injection",
+      "description": "CRLF injection in param 'url': LF-only injection"
+    },
+    {
+      "type": "crlf_injection",
+      "param": "url",
+      "payload": "%0d%0aSet-Cookie: crlf=injected",
+      "severity": "HIGH",
+      "evidence": "Injected header/content detected via Cookie injection via CRLF",
+      "description": "CRLF injection in param 'url': Cookie injection via CRLF"
+    },
+    {
+      "type": "crlf_injection",
+      "param": "url",
+      "payload": "%E5%98%8A%E5%98%8DX-Injected: true",
+      "severity": "HIGH",
+      "evidence": "Injected header/content detected via Unicode CRLF (UTF-8)",
+      "description": "CRLF injection in param 'url': Unicode CRLF (UTF-8)"
+    },
+    {
+      "type": "crlf_injection",
+      "param": "url",
+      "payload": "%0d%0aContent-Length: 0%0d%0a%0d%0aHTTP/1.1 200 OK%0d%0aContent-Type: text/html%0d%0a%0d%0aSMUGGLED",
+      "severity": "CRITICAL",
+      "evidence": "Injected header/content detected via Full response splitting",
+      "description": "CRLF injection in param 'url': Full response splitting"
+    },
+    {
+      "type": "host_injection",
+      "severity": "HIGH",
+      "evidence": "Host value 'evil.com' reflected in response body/headers",
+      "description": "Host header injection: Host header override"
+    },
+    {
+      "type": "host_injection",
+      "severity": "HIGH",
+      "evidence": "Host value 'evil.com' reflected in response body/headers",
+      "description": "Host header injection: Host with @ confusion"
+    },
+    {
+      "type": "host_injection",
+      "severity": "HIGH",
+      "evidence": "Host value 'evil.com' reflected in response body/headers",
+      "description": "Host header injection: Host port confusion"
+    }
+  ]
+}

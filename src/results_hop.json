@@ -1,0 +1,12 @@
+{
+  "module": "hop",
+  "target": "http://127.0.0.1:5004/api/data",
+  "findings": [
+    {
+      "type": "hop_xff_passthrough",
+      "severity": "LOW",
+      "evidence": "X-Forwarded-For passed through despite being in Connection header",
+      "description": "Proxy does not strip hop-by-hop headers listed in Connection"
+    }
+  ]
+}

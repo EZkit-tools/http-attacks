@@ -1,0 +1,28 @@
+{
+  "module": "cachepois",
+  "target": "http://127.0.0.1:5004/cached-page",
+  "findings": [
+    {
+      "type": "unkeyed_reflection",
+      "header": "X-Forwarded-Host",
+      "severity": "MEDIUM",
+      "evidence": "X-Forwarded-Host: evil.com reflected but not cached",
+      "description": "Unkeyed header reflection via Custom: X-Forwarded-Host"
+    },
+    {
+      "type": "unkeyed_reflection",
+      "header": "X-Forwarded-Host",
+      "severity": "MEDIUM",
+      "evidence": "X-Forwarded-Host: evil.com reflected but not cached",
+      "description": "Unkeyed header reflection via X-Forwarded-Host reflection"
+    },
+    {
+      "type": "cache_poisoning",
+      "header": "X-Forwarded-Proto",
+      "value": "http",
+      "severity": "CRITICAL",
+      "evidence": "X-Forwarded-Proto: http reflected AND cached",
+      "description": "Cache poisoning via X-Forwarded-Proto downgrade - poison persists in cache"
+    }
+  ]
+}
